@@ -1,0 +1,163 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "auto_reseed",
+    "name": "自动辅种",
+    "version": "1.0.0",
+    "sdk_version": "2",
+    "python_version": "3.11",
+    "entry": "plugin.py",
+    "class_name": "Plugin",
+    "description": "基于已配置 PT 站点与本地资源自动检索跨站可辅种资源，支持拆包匹配、分片内容校验、硬链接复用及人工审核入库。",
+    "tags": [
+      "PT",
+      "自动辅种",
+      "做种"
+    ],
+    "permissions": [
+      "pt.auto_reseed"
+    ],
+    "dependencies": [],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "target_downloader": {
+          "type": "string",
+          "title": "目标下载器",
+          "default": "",
+          "maxLength": 128,
+          "description": "读取现有做种列表及接收辅种任务的下载器实例。"
+        },
+        "target_sites": {
+          "type": "string",
+          "title": "目标站点",
+          "default": "",
+          "maxLength": 1024,
+          "description": "指定参与辅种检索的 PT 站点；留空表示检索所有已启用站点。"
+        },
+        "source_mode": {
+          "type": "string",
+          "title": "资源来源",
+          "enum": [
+            "downloader",
+            "local",
+            "both"
+          ],
+          "default": "downloader",
+          "description": "选择从下载器现有做种任务、本地目录或两者同时发现可辅种资源。"
+        },
+        "scan_directories": {
+          "type": "string",
+          "title": "本地扫描目录",
+          "default": "",
+          "maxLength": 2048,
+          "description": "每行一个容器内可读目录路径，在资源来源包含本地目录时生效。"
+        },
+        "path_mappings": {
+          "type": "string",
+          "title": "路径映射",
+          "default": "",
+          "maxLength": 2048,
+          "description": "每行一条「下载器路径 => 容器本机路径」，用于内容校验与硬链接复用。"
+        },
+        "reuse_mode": {
+          "type": "string",
+          "title": "文件复用方式",
+          "enum": [
+            "hardlink",
+            "copy",
+            "direct"
+          ],
+          "default": "hardlink",
+          "description": "目录结构不一致时自动通过硬链接或复制重组；选择直接指向时仅匹配同结构资源。"
+        },
+        "materialize_dir": {
+          "type": "string",
+          "title": "重组存放目录",
+          "default": "",
+          "maxLength": 512,
+          "description": "拆包或目录名不同时存放硬链接/复制文件的容器内目录（需与源文件同卷以支持硬链接）。"
+        },
+        "verify_pieces": {
+          "type": "boolean",
+          "title": "分片内容校验",
+          "default": true,
+          "description": "开启后按种子分片 SHA-1 抽样核验本地文件内容，避免误辅种导致下载器报错。"
+        },
+        "require_review": {
+          "type": "boolean",
+          "title": "人工审核模式",
+          "default": true,
+          "description": "开启后命中候选先进入待审核队列，确认后再注入下载器；关闭则自动辅种。"
+        },
+        "exclude_tags": {
+          "type": "string",
+          "title": "排除标签",
+          "default": "",
+          "maxLength": 512,
+          "description": "跳过下载器中包含指定标签的任务，多个标签用逗号分隔。"
+        },
+        "reseed_tags": {
+          "type": "string",
+          "title": "辅种标签",
+          "default": "自动辅种",
+          "maxLength": 256,
+          "description": "注入目标下载器后附加的标签，多个标签用逗号分隔。"
+        },
+        "reseed_category": {
+          "type": "string",
+          "title": "辅种分类",
+          "default": "",
+          "maxLength": 128
+        },
+        "max_scan_items": {
+          "type": "integer",
+          "title": "单次最大扫描数",
+          "default": 30,
+          "minimum": 1,
+          "maximum": 200
+        },
+        "skip_verify": {
+          "type": "boolean",
+          "title": "跳过下载器校验",
+          "default": false,
+          "description": "默认由下载器执行一次校验以确保安全做种。"
+        },
+        "start_after_add": {
+          "type": "boolean",
+          "title": "添加后立即开始",
+          "default": false
+        },
+        "cron": {
+          "type": "string",
+          "title": "定时辅种 Cron",
+          "default": "",
+          "maxLength": 100,
+          "description": "按 Asia/Shanghai 时区执行；留空仅支持手动扫描。"
+        },
+        "notify": {
+          "type": "boolean",
+          "title": "发送结果通知",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "schedules": [],
+    "events": [
+      {
+        "event": "plugin.started",
+        "method": "run"
+      },
+      {
+        "event": "plugin.manual",
+        "method": "run"
+      }
+    ]
+  },
+  "sha256": "90322da9782968f34134b81efa5243f875b201c13a49098d7203f019290e5d83",
+  "size": 2185,
+  "author": "treehello0210",
+  "package": "plugins/auto_reseed/1.0.0/plugin.zip"
+}

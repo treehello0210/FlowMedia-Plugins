@@ -1,0 +1,141 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "auto_transfer",
+    "name": "自动转种",
+    "version": "1.0.0",
+    "sdk_version": "2",
+    "python_version": "3.11",
+    "entry": "plugin.py",
+    "class_name": "Plugin",
+    "description": "在系统已配置的 qBittorrent 与 Transmission 下载器之间自动迁移做种任务，支持路径映射、标签与体积过滤、迁移前预览及定时执行。",
+    "tags": [
+      "PT",
+      "自动转种",
+      "下载器"
+    ],
+    "permissions": [
+      "pt.auto_transfer"
+    ],
+    "dependencies": [],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "source_downloader": {
+          "type": "string",
+          "title": "源下载器",
+          "default": "",
+          "maxLength": 128,
+          "description": "待迁出做种任务的下载器实例。"
+        },
+        "target_downloader": {
+          "type": "string",
+          "title": "目标下载器",
+          "default": "",
+          "maxLength": 128,
+          "description": "接收迁移后做种任务的下载器实例，不能与源下载器相同。"
+        },
+        "path_mappings": {
+          "type": "string",
+          "title": "路径映射",
+          "default": "",
+          "maxLength": 2048,
+          "description": "每行一条「源下载器路径 => 目标下载器路径」，按最长前缀自动替换保存目录。"
+        },
+        "include_tags": {
+          "type": "string",
+          "title": "包含标签",
+          "default": "",
+          "maxLength": 512,
+          "description": "仅迁移包含指定标签的做种任务，多个标签用逗号分隔；留空不限制。"
+        },
+        "exclude_tags": {
+          "type": "string",
+          "title": "排除标签",
+          "default": "",
+          "maxLength": 512,
+          "description": "跳过包含指定标签的任务，多个标签用逗号分隔。"
+        },
+        "min_size_mb": {
+          "type": "integer",
+          "title": "最小体积 (MB)",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "target_tags": {
+          "type": "string",
+          "title": "目标标签",
+          "default": "自动转种",
+          "maxLength": 256,
+          "description": "注入目标下载器后附加的标签，多个标签用逗号分隔。"
+        },
+        "target_category": {
+          "type": "string",
+          "title": "目标分类",
+          "default": "",
+          "maxLength": 128
+        },
+        "max_batch": {
+          "type": "integer",
+          "title": "单次最大迁移数",
+          "default": 20,
+          "minimum": 1,
+          "maximum": 500
+        },
+        "skip_verify": {
+          "type": "boolean",
+          "title": "跳过校验",
+          "default": true,
+          "description": "目标路径与原文件内容完全一致时跳过重新校验（仅 qBittorrent 生效）。"
+        },
+        "start_after_add": {
+          "type": "boolean",
+          "title": "添加后立即开始",
+          "default": false,
+          "description": "默认暂停添加以便核对保存路径，确认无误后再启动做种。"
+        },
+        "pause_source": {
+          "type": "boolean",
+          "title": "迁移后暂停源任务",
+          "default": false
+        },
+        "delete_source": {
+          "type": "boolean",
+          "title": "迁移后移除源任务",
+          "default": false,
+          "description": "仅从源下载器移除任务记录，不删除本地磁盘文件。"
+        },
+        "cron": {
+          "type": "string",
+          "title": "定时转种 Cron",
+          "default": "",
+          "maxLength": 100,
+          "description": "按 Asia/Shanghai 时区执行；留空仅支持手动扫描与迁移。"
+        },
+        "notify": {
+          "type": "boolean",
+          "title": "发送结果通知",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "schedules": [],
+    "events": [
+      {
+        "event": "plugin.started",
+        "method": "run"
+      },
+      {
+        "event": "plugin.manual",
+        "method": "run"
+      }
+    ]
+  },
+  "sha256": "3fa3bc22af05372a6f4df19d36aacf65ade5187f860e7f42d1dd456567d05717",
+  "size": 1873,
+  "author": "treehello0210",
+  "package": "plugins/auto_transfer/1.0.0/plugin.zip"
+}
