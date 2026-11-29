@@ -13,8 +13,8 @@ FlowMedia 官方插件市场。开发者可按本文创建 Python 插件、打�
 | [网络代理监控](docs/network_proxy_monitor.md) | [1.0.1](plugins/network_proxy_monitor/1.0.1/) | 2 | Clash / v2rayA 状态、节点、分组与真实流量；按服务能力提供探测、故障切换和优选。 |
 | [蜂巢论坛签到](docs/fengchao_signin.md) | [1.0.1](plugins/fengchao_signin/1.0.1/) | 2 | 通过专用 API Key 完成蜂巢论坛自动签到、站点数据同步、论坛通知接收及账号状态与签到日历展示。 |
 | [药丸论坛签到](docs/yaowan_signin.md) | [1.0.1](plugins/yaowan_signin/1.0.1/) | 2 | 支持 Cookie 会话刷新、账号密码登录回退、浏览器仿真与实时状态核验的药丸论坛自动签到插件。 |
-| [自动辅种](docs/auto_reseed.md) | [1.0.0](plugins/auto_reseed/1.0.0/) | 2 | 基于已配置 PT 站点与本地资源自动检索跨站可辅种资源，支持拆包匹配、分片内容校验、硬链接复用及人工审核入库。 |
-| [自动转种](docs/auto_transfer.md) | [1.0.0](plugins/auto_transfer/1.0.0/) | 2 | 在系统已配置的 qBittorrent 与 Transmission 下载器之间自动迁移做种任务，支持路径映射、标签与体积过滤、迁移前预览及定时执行。 |
+| [自动辅种](docs/auto_reseed.md) | [1.0.1](plugins/auto_reseed/1.0.1/) | 2 | 基于已配置 PT 站点与本地资源自动检索跨站可辅种资源，支持拆包匹配、分片内容校验、硬链接复用及人工审核入库。 |
+| [自动转种](docs/auto_transfer.md) | [1.0.1](plugins/auto_transfer/1.0.1/) | 2 | 在系统已配置的 qBittorrent 与 Transmission 下载器之间自动迁移做种任务，支持路径映射、标签与体积过滤、迁移前预览及定时执行。 |
 | [黄果短剧](docs/huangguo_drama.md) | [1.0.0](plugins/huangguo_drama/1.0.0/) | 2 | 展示黄果短剧当前热播短剧榜单与分类内容，支持搜索、选集与点击剧目直接在线观看。 |
 | [红果短剧](docs/hongguo_drama.md) | [1.0.0](plugins/hongguo_drama/1.0.0/) | 2 | 展示红果短剧当前热播榜单与首页精选内容，支持分类筛选、搜索、选集与点击剧目直接在线观看。 |
 
