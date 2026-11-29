@@ -13,6 +13,10 @@ FlowMedia 官方插件市场。开发者可按本文创建 Python 插件、打�
 | [网络代理监控](docs/network_proxy_monitor.md) | [1.0.1](plugins/network_proxy_monitor/1.0.1/) | 2 | Clash / v2rayA 状态、节点、分组与真实流量；按服务能力提供探测、故障切换和优选。 |
 | [蜂巢论坛签到](docs/fengchao_signin.md) | [1.0.1](plugins/fengchao_signin/1.0.1/) | 2 | 通过专用 API Key 完成蜂巢论坛自动签到、站点数据同步、论坛通知接收及账号状态与签到日历展示。 |
 | [药丸论坛签到](docs/yaowan_signin.md) | [1.0.1](plugins/yaowan_signin/1.0.1/) | 2 | 支持 Cookie 会话刷新、账号密码登录回退、浏览器仿真与实时状态核验的药丸论坛自动签到插件。 |
+| [自动辅种](docs/auto_reseed.md) | [1.0.0](plugins/auto_reseed/1.0.0/) | 2 | 基于已配置 PT 站点与本地资源自动检索跨站可辅种资源，支持拆包匹配、分片内容校验、硬链接复用及人工审核入库。 |
+| [自动转种](docs/auto_transfer.md) | [1.0.0](plugins/auto_transfer/1.0.0/) | 2 | 在系统已配置的 qBittorrent 与 Transmission 下载器之间自动迁移做种任务，支持路径映射、标签与体积过滤、迁移前预览及定时执行。 |
+| [黄果短剧](docs/huangguo_drama.md) | [1.0.0](plugins/huangguo_drama/1.0.0/) | 2 | 展示黄果短剧当前热播短剧榜单与分类内容，支持搜索、选集与点击剧目直接在线观看。 |
+| [红果短剧](docs/hongguo_drama.md) | [1.0.0](plugins/hongguo_drama/1.0.0/) | 2 | 展示红果短剧当前热播榜单与首页精选内容，支持分类筛选、搜索、选集与点击剧目直接在线观看。 |
 
 安装已发布插件：
 
@@ -182,6 +186,10 @@ FlowMedia 只从插件仓库安装插件，上传的 ZIP 不保存到本机、�
 | `"2"` | `["proxy.monitor", "proxy.control"]` | 在监控基础上提供受控探测、手动选择及已配置策略。 |
 | `"2"` | `["forum.fengchao"]` | 使用主程序提供的蜂巢论坛签到、站点数据同步、论坛通知接收与详情界面。 |
 | `"2"` | `["forum.yaowan"]` | 使用主程序提供的药丸论坛签到、会话刷新、登录回退、浏览器仿真与详情界面。 |
+| `"2"` | `["pt.auto_reseed"]` | 使用主程序提供的跨站自动辅种、拆包匹配、分片校验与人工审核管理界面。 |
+| `"2"` | `["pt.auto_transfer"]` | 使用主程序提供的下载器间做种任务迁移、路径映射与预览管理界面。 |
+| `"2"` | `["drama.huangguo"]` | 使用主程序提供的黄果短剧热播榜单与在线观看界面。 |
+| `"2"` | `["drama.hongguo"]` | 使用主程序提供的红果短剧热播榜单与在线观看界面。 |
 
 SDK 2 同样使用 `schema_version: 1`；不要将两个版本字段混用，也不要给 SDK 2 填写空权限数组。
 
