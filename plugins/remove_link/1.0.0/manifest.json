@@ -1,0 +1,84 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "remove_link",
+    "name": "清理失效归档链接",
+    "version": "1.0.0",
+    "sdk_version": "2",
+    "python_version": "3.11",
+    "entry": "plugin.py",
+    "class_name": "Plugin",
+    "description": "按本地归档历史核对硬链接和软链接。先建立基线，源文件消失后先预览，确认后移至同目录的隐藏隔离区，可按记录 ID 手动恢复。",
+    "tags": [
+      "媒体库",
+      "定时任务"
+    ],
+    "permissions": [
+      "host.remove_link"
+    ],
+    "dependencies": [],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "tasks": {
+          "type": "string",
+          "title": "归档任务名称或 ID",
+          "default": "",
+          "maxLength": 512,
+          "description": "必填，多个用逗号分隔。仅限已启用的本地硬链接或软链接归档任务。"
+        },
+        "max_records": {
+          "type": "integer",
+          "title": "检查最近成功记录数",
+          "default": 200,
+          "minimum": 1,
+          "maximum": 500
+        },
+        "mode": {
+          "type": "string",
+          "title": "操作",
+          "default": "仅预览",
+          "maxLength": 512,
+          "description": "确认隔离仅处理上次已预览且再次核对一致的链接。恢复只支持手动执行。",
+          "enum": [
+            "仅预览",
+            "确认隔离",
+            "手动恢复"
+          ]
+        },
+        "record_ids": {
+          "type": "string",
+          "title": "归档记录 ID",
+          "default": "",
+          "maxLength": 512,
+          "description": "多个用逗号分隔。隔离时留空处理已预览的候选。恢复时必填，原位置已有文件时跳过。"
+        },
+        "cron": {
+          "type": "string",
+          "title": "定时执行 Cron",
+          "default": "",
+          "maxLength": 100,
+          "description": "按 Asia/Shanghai 时区执行，留空仅支持手动执行。"
+        },
+        "notify": {
+          "type": "boolean",
+          "title": "发送结果通知",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "schedules": [],
+    "events": [
+      {
+        "event": "plugin.manual",
+        "method": "run"
+      }
+    ]
+  },
+  "sha256": "c87100bb09f707a4d5a931d21ba54b070b4f3e4825abacb715f946eb88533eb3",
+  "size": 1496,
+  "author": "treehello0210",
+  "package": "plugins/remove_link/1.0.0/plugin.zip"
+}

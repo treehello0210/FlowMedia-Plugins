@@ -1,0 +1,94 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "douban_sync",
+    "name": "豆瓣想看",
+    "version": "1.0.0",
+    "sdk_version": "2",
+    "python_version": "3.11",
+    "entry": "plugin.py",
+    "class_name": "Plugin",
+    "description": "同步公开的豆瓣想看动态。默认仅预览，启用自动添加后按系统设置执行首次搜索。",
+    "tags": [
+      "订阅",
+      "定时任务"
+    ],
+    "permissions": [
+      "host.douban_sync"
+    ],
+    "dependencies": [],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "users": {
+          "type": "string",
+          "title": "豆瓣用户 ID",
+          "default": "",
+          "maxLength": 512,
+          "description": "填写公开想看动态的用户 ID，多个用逗号分隔，最多 8 个。"
+        },
+        "scope": {
+          "type": "string",
+          "title": "订阅类型",
+          "default": "全部",
+          "maxLength": 512,
+          "description": "",
+          "enum": [
+            "全部",
+            "电影",
+            "剧集"
+          ]
+        },
+        "days": {
+          "type": "integer",
+          "title": "同步天数（0 为不限）",
+          "default": 30,
+          "minimum": 0,
+          "maximum": 365
+        },
+        "max_batch": {
+          "type": "integer",
+          "title": "单次订阅上限",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 30
+        },
+        "skip_library": {
+          "type": "boolean",
+          "title": "跳过媒体库已有作品",
+          "default": true
+        },
+        "submit": {
+          "type": "boolean",
+          "title": "自动添加订阅",
+          "default": false
+        },
+        "cron": {
+          "type": "string",
+          "title": "定时执行 Cron",
+          "default": "0 8 * * *",
+          "maxLength": 100,
+          "description": "按 Asia/Shanghai 时区执行，留空仅支持手动执行。"
+        },
+        "notify": {
+          "type": "boolean",
+          "title": "发送结果通知",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "schedules": [],
+    "events": [
+      {
+        "event": "plugin.manual",
+        "method": "run"
+      }
+    ]
+  },
+  "sha256": "dca3a718de6cc26b70ebc0b53ed5642e8ce7b4b3cf34c361459e4fa5566bf168",
+  "size": 1406,
+  "author": "treehello0210",
+  "package": "plugins/douban_sync/1.0.0/plugin.zip"
+}

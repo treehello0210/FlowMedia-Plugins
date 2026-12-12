@@ -1,0 +1,101 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "person_meta",
+    "name": "演职人员刮削",
+    "version": "1.0.0",
+    "sdk_version": "2",
+    "python_version": "3.11",
+    "entry": "plugin.py",
+    "class_name": "Plugin",
+    "description": "从最近入库影片中按 TMDB 人员 ID 补齐中文名及缺失头像，跳过已锁定的资料。默认仅预览。",
+    "tags": [
+      "媒体库",
+      "定时任务"
+    ],
+    "permissions": [
+      "host.person_meta"
+    ],
+    "dependencies": [],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "instances": {
+          "type": "string",
+          "title": "Emby 实例",
+          "default": "",
+          "maxLength": 512,
+          "description": "填写已配置的实例名称或 ID，多个用逗号分隔，留空使用全部实例。"
+        },
+        "paths": {
+          "type": "string",
+          "title": "路径关键字",
+          "default": "",
+          "maxLength": 512,
+          "description": "多个用逗号分隔，匹配任一项。留空不限制。"
+        },
+        "days": {
+          "type": "integer",
+          "title": "最近入库天数（0 为全部）",
+          "default": 7,
+          "minimum": 0,
+          "maximum": 3650
+        },
+        "max_items": {
+          "type": "integer",
+          "title": "每个实例检查的最近条目数",
+          "default": 50,
+          "minimum": 1,
+          "maximum": 500
+        },
+        "max_people": {
+          "type": "integer",
+          "title": "每个实例最多检查人数",
+          "default": 30,
+          "minimum": 1,
+          "maximum": 200
+        },
+        "names": {
+          "type": "boolean",
+          "title": "补齐中文名",
+          "default": true
+        },
+        "photos": {
+          "type": "boolean",
+          "title": "补齐缺失头像",
+          "default": true
+        },
+        "apply": {
+          "type": "boolean",
+          "title": "写入 Emby",
+          "default": false
+        },
+        "cron": {
+          "type": "string",
+          "title": "定时执行 Cron",
+          "default": "",
+          "maxLength": 100,
+          "description": "按 Asia/Shanghai 时区执行，留空仅支持手动执行。"
+        },
+        "notify": {
+          "type": "boolean",
+          "title": "发送结果通知",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "schedules": [],
+    "events": [
+      {
+        "event": "plugin.manual",
+        "method": "run"
+      }
+    ]
+  },
+  "sha256": "1f65a6ad8d48a294e96412279ff27f47a87b69f8e32526a463271d32254eb878",
+  "size": 1464,
+  "author": "treehello0210",
+  "package": "plugins/person_meta/1.0.0/plugin.zip"
+}

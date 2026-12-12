@@ -8,7 +8,9 @@ FlowMedia 官方插件市场。开发者可按本文创建 Python 插件、打�
 
 ## 已发布插件与安装入口
 
-[自动化插件与安装说明](docs/moviepilot_catalog.md)涵盖站点、媒体库、转种、辅种、订阅提醒和插件更新等 10 项功能。
+[18 项自动化插件的排名、功能与安装说明](docs/moviepilot_catalog.md)
+
+刷新市场前请将 FlowMedia Docker 更新至 **1.0.95** 或更高版本。旧容器可能无法加载整个市场。更新时保留原有配置和插件目录，无需重装已安装的同版本插件。
 
 | 插件 | 最新版本 | 所需 SDK | 功能与说明 |
 | --- | --- | --- | --- |
@@ -16,7 +18,7 @@ FlowMedia 官方插件市场。开发者可按本文创建 Python 插件、打�
 | [蜂巢论坛签到](docs/fengchao_signin.md) | [1.0.1](plugins/fengchao_signin/1.0.1/) | 2 | 通过专用 API Key 完成蜂巢论坛自动签到、站点数据同步、论坛通知接收及账号状态与签到日历展示。 |
 | [药丸论坛签到](docs/yaowan_signin.md) | [1.0.1](plugins/yaowan_signin/1.0.1/) | 2 | 支持 Cookie 会话刷新、账号密码登录回退、浏览器仿真与实时状态核验的药丸论坛自动签到插件。 |
 | [自动辅种](docs/auto_reseed.md) | [1.0.1](plugins/auto_reseed/1.0.1/) | 2 | 基于已配置 PT 站点与本地资源自动检索跨站可辅种资源，支持拆包匹配、分片内容校验、硬链接复用及人工审核入库。 |
-| [自动转种](docs/auto_transfer.md) | [1.0.1](plugins/auto_transfer/1.0.1/) | 2 | 在系统已配置的 qBittorrent 与 Transmission 下载器之间自动迁移做种任务，支持路径映射、标签与体积过滤、迁移前预览及定时执行。 |
+| [自动转种](docs/auto_transfer.md) | [1.1.0](plugins/auto_transfer/1.1.0/) | 2 | 在系统已配置的 qBittorrent 与 Transmission 下载器之间自动迁移做种任务，支持路径映射、标签与体积过滤、迁移前预览及定时执行。 |
 
 安装已发布插件：
 

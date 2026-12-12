@@ -1,0 +1,58 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "plugin_auto_update",
+    "name": "插件更新管理",
+    "version": "1.0.0",
+    "sdk_version": "2",
+    "python_version": "3.11",
+    "entry": "plugin.py",
+    "class_name": "Plugin",
+    "description": "检查已安装插件的官方版本。默认仅提醒，可为指定插件开启自动更新，跳过运行中的任务。",
+    "tags": [
+      "插件管理",
+      "定时任务"
+    ],
+    "permissions": [
+      "host.plugin_auto_update"
+    ],
+    "dependencies": [],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "auto_ids": {
+          "type": "string",
+          "title": "自动更新插件 ID",
+          "default": "",
+          "maxLength": 512,
+          "description": "多个 ID 用逗号分隔，留空仅提醒。仅更新来源一致、权限未变、同一主版本的插件。"
+        },
+        "cron": {
+          "type": "string",
+          "title": "定时执行 Cron",
+          "default": "0 4 * * *",
+          "maxLength": 100,
+          "description": "按 Asia/Shanghai 时区执行，留空仅支持手动执行。"
+        },
+        "notify": {
+          "type": "boolean",
+          "title": "发送结果通知",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "schedules": [],
+    "events": [
+      {
+        "event": "plugin.manual",
+        "method": "run"
+      }
+    ]
+  },
+  "sha256": "d72c09afbd157ef90f776352bc8bb9c64b84a2723f707695c868fa1d74f3b56a",
+  "size": 1236,
+  "author": "treehello0210",
+  "package": "plugins/plugin_auto_update/1.0.0/plugin.zip"
+}
