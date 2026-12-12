@@ -1,0 +1,58 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "site_statistics",
+    "name": "站点数据统计",
+    "version": "1.0.0",
+    "sdk_version": "2",
+    "python_version": "3.11",
+    "entry": "plugin.py",
+    "class_name": "Plugin",
+    "description": "汇总站点上传、下载、分享率与做种数据，按站点计算两次采集之间的增量。",
+    "tags": [
+      "PT",
+      "定时任务"
+    ],
+    "permissions": [
+      "host.site_statistics"
+    ],
+    "dependencies": [],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "sites": {
+          "type": "string",
+          "title": "站点",
+          "default": "",
+          "maxLength": 512,
+          "description": "填写已启用的站点名称或 ID，多个用逗号分隔。留空使用全部已启用站点。"
+        },
+        "cron": {
+          "type": "string",
+          "title": "定时执行 Cron",
+          "default": "0 22 * * *",
+          "maxLength": 100,
+          "description": "按 Asia/Shanghai 时区执行，留空仅支持手动执行。"
+        },
+        "notify": {
+          "type": "boolean",
+          "title": "发送结果通知",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "schedules": [],
+    "events": [
+      {
+        "event": "plugin.manual",
+        "method": "run"
+      }
+    ]
+  },
+  "sha256": "9be10fc077c2a239d9b19f66c10ed9c4adf1f4d9ba9e69ed6878c66a4bdedad8",
+  "size": 1216,
+  "author": "treehello0210",
+  "package": "hosted/site_statistics/1.0.0/plugin.zip"
+}
