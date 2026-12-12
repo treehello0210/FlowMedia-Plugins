@@ -8,7 +8,7 @@ FlowMedia 官方插件市场。开发者可按本文创建 Python 插件、打�
 
 ## 已发布插件与安装入口
 
-[18 项自动化插件的排名、功能与安装说明](docs/moviepilot_catalog.md)
+[17 项自动化插件的排名、功能与安装说明](docs/moviepilot_catalog.md)
 
 刷新市场前请将 FlowMedia Docker 更新至 **1.0.95** 或更高版本。旧容器可能无法加载整个市场。更新时保留原有配置和插件目录，无需重装已安装的同版本插件。
 
