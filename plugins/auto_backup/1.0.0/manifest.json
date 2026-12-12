@@ -1,0 +1,58 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "auto_backup",
+    "name": "自动备份",
+    "version": "1.0.0",
+    "sdk_version": "2",
+    "python_version": "3.11",
+    "entry": "plugin.py",
+    "class_name": "Plugin",
+    "description": "加密备份到配置目录下的 auto_backup。SQLite 保存完整数据库，PostgreSQL 仅保存应用配置。请单独妥善保管配置目录下的 .auto-backup.key。",
+    "tags": [
+      "系统工具",
+      "定时任务"
+    ],
+    "permissions": [
+      "host.auto_backup"
+    ],
+    "dependencies": [],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "keep": {
+          "type": "integer",
+          "title": "每类备份保留份数",
+          "default": 7,
+          "minimum": 1,
+          "maximum": 30
+        },
+        "cron": {
+          "type": "string",
+          "title": "定时执行 Cron",
+          "default": "0 3 * * *",
+          "maxLength": 100,
+          "description": "按 Asia/Shanghai 时区执行，留空仅支持手动执行。"
+        },
+        "notify": {
+          "type": "boolean",
+          "title": "发送结果通知",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "schedules": [],
+    "events": [
+      {
+        "event": "plugin.manual",
+        "method": "run"
+      }
+    ]
+  },
+  "sha256": "4bcb3022141a38f32a76a226e73824bcded1a97d33295ed66906966033aacfe2",
+  "size": 1206,
+  "author": "treehello0210",
+  "package": "plugins/auto_backup/1.0.0/plugin.zip"
+}

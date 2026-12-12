@@ -1,0 +1,51 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "flowmedia_update_notify",
+    "name": "FlowMedia 更新提醒",
+    "version": "1.0.0",
+    "sdk_version": "2",
+    "python_version": "3.11",
+    "entry": "plugin.py",
+    "class_name": "Plugin",
+    "description": "检查当前镜像和 Docker Hub 稳定版本，发现新版本时发送提醒，定时执行不重复提醒同一版本。",
+    "tags": [
+      "消息通知",
+      "定时任务"
+    ],
+    "permissions": [
+      "host.flowmedia_update_notify"
+    ],
+    "dependencies": [],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "cron": {
+          "type": "string",
+          "title": "定时执行 Cron",
+          "default": "0 9 * * *",
+          "maxLength": 100,
+          "description": "按 Asia/Shanghai 时区执行，留空仅支持手动执行。"
+        },
+        "notify": {
+          "type": "boolean",
+          "title": "发送结果通知",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "schedules": [],
+    "events": [
+      {
+        "event": "plugin.manual",
+        "method": "run"
+      }
+    ]
+  },
+  "sha256": "646c094d57685a2b1763bda938e8bc4b0d9dcdcf3888ee56799a3c439b4214a0",
+  "size": 1135,
+  "author": "treehello0210",
+  "package": "plugins/flowmedia_update_notify/1.0.0/plugin.zip"
+}

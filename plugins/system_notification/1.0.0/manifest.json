@@ -1,0 +1,70 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "system_notification",
+    "name": "系统通知汇总",
+    "version": "1.0.0",
+    "sdk_version": "2",
+    "python_version": "3.11",
+    "entry": "plugin.py",
+    "class_name": "Plugin",
+    "description": "按级别和标题关键字汇总新增系统通知，首次执行仅记录起点。仅推送分类及数量，详情请查看通知中心。",
+    "tags": [
+      "消息通知",
+      "定时任务"
+    ],
+    "permissions": [
+      "host.system_notification"
+    ],
+    "dependencies": [],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "string",
+          "title": "通知级别",
+          "default": "全部",
+          "maxLength": 512,
+          "description": "",
+          "enum": [
+            "全部",
+            "警告和错误",
+            "仅错误"
+          ]
+        },
+        "keyword": {
+          "type": "string",
+          "title": "标题关键字",
+          "default": "",
+          "maxLength": 80,
+          "description": "留空匹配全部标题。"
+        },
+        "cron": {
+          "type": "string",
+          "title": "定时执行 Cron",
+          "default": "*/15 * * * *",
+          "maxLength": 100,
+          "description": "按 Asia/Shanghai 时区执行，留空仅支持手动执行。"
+        },
+        "notify": {
+          "type": "boolean",
+          "title": "发送结果通知",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "schedules": [],
+    "events": [
+      {
+        "event": "plugin.manual",
+        "method": "run"
+      }
+    ]
+  },
+  "sha256": "613937f10dba4f90582d1402dd87ed3817950f5ffc1ebb54bf6f14b5eece8f0c",
+  "size": 1254,
+  "author": "treehello0210",
+  "package": "plugins/system_notification/1.0.0/plugin.zip"
+}
