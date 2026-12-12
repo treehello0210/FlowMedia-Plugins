@@ -1,0 +1,69 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "cloud_link_monitor",
+    "name": "云盘目录监控",
+    "version": "1.0.0",
+    "sdk_version": "2",
+    "python_version": "3.11",
+    "entry": "plugin.py",
+    "class_name": "Plugin",
+    "description": "定时检查挂载目录变化，按已启用任务的配置执行增量归档或链接同步。",
+    "tags": [
+      "云盘",
+      "定时任务"
+    ],
+    "permissions": [
+      "host.cloud_link_monitor"
+    ],
+    "dependencies": [],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "tasks": {
+          "type": "string",
+          "title": "任务名称或 ID",
+          "default": "",
+          "maxLength": 512,
+          "description": "必填，多个用逗号分隔。移动归档将按原任务设置转移文件。"
+        },
+        "mode": {
+          "type": "string",
+          "title": "任务类型",
+          "default": "链接同步",
+          "maxLength": 512,
+          "description": "",
+          "enum": [
+            "链接同步",
+            "归档"
+          ]
+        },
+        "cron": {
+          "type": "string",
+          "title": "定时执行 Cron",
+          "default": "*/5 * * * *",
+          "maxLength": 100,
+          "description": "按 Asia/Shanghai 时区执行，留空仅支持手动执行。"
+        },
+        "notify": {
+          "type": "boolean",
+          "title": "发送结果通知",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "schedules": [],
+    "events": [
+      {
+        "event": "plugin.manual",
+        "method": "run"
+      }
+    ]
+  },
+  "sha256": "6ac202f9c868c86e4ed6ff54a598523b9e51402eddfce2984e90645e2d52962e",
+  "size": 1253,
+  "author": "treehello0210",
+  "package": "hosted/cloud_link_monitor/1.0.0/plugin.zip"
+}

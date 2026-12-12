@@ -1,0 +1,98 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "site_traffic",
+    "name": "站点刷流",
+    "version": "1.0.0",
+    "sdk_version": "2",
+    "python_version": "3.11",
+    "entry": "plugin.py",
+    "class_name": "Plugin",
+    "description": "按促销标签、体积和下载人数筛选 PT 资源。默认仅预览，启用提交后使用系统默认下载器。",
+    "tags": [
+      "PT",
+      "定时任务"
+    ],
+    "permissions": [
+      "host.site_traffic"
+    ],
+    "dependencies": [],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "sites": {
+          "type": "string",
+          "title": "站点",
+          "default": "",
+          "maxLength": 512,
+          "description": "填写已启用的站点名称或 ID，多个用逗号分隔。必填。"
+        },
+        "keyword": {
+          "type": "string",
+          "title": "搜索关键字",
+          "default": "",
+          "maxLength": 120,
+          "description": ""
+        },
+        "min_leechers": {
+          "type": "integer",
+          "title": "最少下载人数",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "max_size_gib": {
+          "type": "integer",
+          "title": "单个资源最大体积 (GiB)",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "daily_gib": {
+          "type": "integer",
+          "title": "每日最大体积 (GiB)",
+          "default": 20,
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "max_batch": {
+          "type": "integer",
+          "title": "单次最大任务数",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 20
+        },
+        "submit": {
+          "type": "boolean",
+          "title": "自动提交下载",
+          "default": false
+        },
+        "cron": {
+          "type": "string",
+          "title": "定时执行 Cron",
+          "default": "",
+          "maxLength": 100,
+          "description": "按 Asia/Shanghai 时区执行，留空仅支持手动执行。"
+        },
+        "notify": {
+          "type": "boolean",
+          "title": "发送结果通知",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "schedules": [],
+    "events": [
+      {
+        "event": "plugin.manual",
+        "method": "run"
+      }
+    ]
+  },
+  "sha256": "89f67de88e20b92ec4644ac86c5b3c26cdafcc6350fa297c370429cb4c28b647",
+  "size": 1406,
+  "author": "treehello0210",
+  "package": "hosted/site_traffic/1.0.0/plugin.zip"
+}

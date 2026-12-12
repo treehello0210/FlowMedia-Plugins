@@ -1,0 +1,58 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "site_signin",
+    "name": "站点自动签到",
+    "version": "1.0.0",
+    "sdk_version": "2",
+    "python_version": "3.11",
+    "entry": "plugin.py",
+    "class_name": "Plugin",
+    "description": "按站点批量签到，复用系统签到记录，跳过今日已成功的站点。",
+    "tags": [
+      "PT",
+      "定时任务"
+    ],
+    "permissions": [
+      "host.site_signin"
+    ],
+    "dependencies": [],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "sites": {
+          "type": "string",
+          "title": "站点",
+          "default": "",
+          "maxLength": 512,
+          "description": "填写已启用的站点名称或 ID，多个用逗号分隔。留空沿用系统自动签到站点。"
+        },
+        "cron": {
+          "type": "string",
+          "title": "定时执行 Cron",
+          "default": "0 8 * * *",
+          "maxLength": 100,
+          "description": "按 Asia/Shanghai 时区执行，留空仅支持手动执行。"
+        },
+        "notify": {
+          "type": "boolean",
+          "title": "发送结果通知",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "schedules": [],
+    "events": [
+      {
+        "event": "plugin.manual",
+        "method": "run"
+      }
+    ]
+  },
+  "sha256": "6b1a1f8eb4e0f259dd538c00d24da0e95d8056f42170cf9c91a7a108067ba77d",
+  "size": 1182,
+  "author": "treehello0210",
+  "package": "hosted/site_signin/1.0.0/plugin.zip"
+}

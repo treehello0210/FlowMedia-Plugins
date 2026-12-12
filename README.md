@@ -8,6 +8,8 @@ FlowMedia 官方插件市场。开发者可按本文创建 Python 插件、打�
 
 ## 已发布插件与安装入口
 
+[自动化插件与安装说明](docs/moviepilot_catalog.md)涵盖站点、媒体库、转种、辅种、订阅提醒和插件更新等 10 项功能。
+
 | 插件 | 最新版本 | 所需 SDK | 功能与说明 |
 | --- | --- | --- | --- |
 | [网络代理监控](docs/network_proxy_monitor.md) | [1.0.1](plugins/network_proxy_monitor/1.0.1/) | 2 | Clash / v2rayA 状态、节点、分组与真实流量；按服务能力提供探测、故障切换和优选。 |
