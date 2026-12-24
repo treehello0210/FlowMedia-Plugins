@@ -1,0 +1,104 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "cloudflare_speedtest",
+    "name": "Cloudflare 优选 IP",
+    "version": "1.0.0",
+    "sdk_version": "2",
+    "python_version": "3.11",
+    "entry": "plugin.py",
+    "class_name": "Plugin",
+    "description": "按延迟和下载速度优选 Cloudflare IP，支持定时测速、Hosts 管理和结果通知。",
+    "tags": [
+      "系统工具",
+      "定时任务"
+    ],
+    "permissions": [
+      "host.cloudflare_speedtest"
+    ],
+    "dependencies": [],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "family": {
+          "type": "string",
+          "title": "IP 类型",
+          "enum": [
+            "IPv4",
+            "IPv6",
+            "IPv4 + IPv6"
+          ],
+          "default": "IPv4"
+        },
+        "addresses": {
+          "type": "string",
+          "title": "候选 IP",
+          "default": "",
+          "maxLength": 512,
+          "description": "留空自动获取。可填写最多 6 个 Cloudflare 公网 IP，多个用逗号分隔。"
+        },
+        "strategy": {
+          "type": "string",
+          "title": "优选方式",
+          "enum": [
+            "下载优先",
+            "延迟优先",
+            "仅测延迟"
+          ],
+          "default": "下载优先"
+        },
+        "hosts_mode": {
+          "type": "string",
+          "title": "Hosts 管理",
+          "enum": [
+            "关闭",
+            "仅预览",
+            "自动应用",
+            "清除映射"
+          ],
+          "default": "关闭",
+          "description": "保存后点击「开始执行」查看预览或应用映射。自动应用时按计划更新。"
+        },
+        "hosts_domains": {
+          "type": "string",
+          "title": "使用优选 IP 的域名",
+          "default": "",
+          "maxLength": 2048,
+          "description": "填写完整域名，多个用逗号分隔。"
+        },
+        "hosts_fixed": {
+          "type": "string",
+          "title": "固定映射",
+          "default": "",
+          "maxLength": 2048,
+          "description": "每行填写 Cloudflare 公网 IP 和域名，用空格分隔。固定映射与优选域名合计最多 10 个。"
+        },
+        "cron": {
+          "type": "string",
+          "title": "定时执行 Cron",
+          "default": "",
+          "maxLength": 100,
+          "description": "按北京时间执行，留空仅支持手动执行。定时测速间隔至少 15 分钟。"
+        },
+        "notify": {
+          "type": "boolean",
+          "title": "推送至通知渠道",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "schedules": [],
+    "events": [
+      {
+        "event": "plugin.manual",
+        "method": "run"
+      }
+    ]
+  },
+  "sha256": "301312cba479fc0de4c7bfb0dbb5584a3f6ab98e26d2d88b63edec8aa6fe4f07",
+  "size": 1548,
+  "author": "treehello0210",
+  "package": "plugins/cloudflare_speedtest/1.0.0/plugin.zip"
+}

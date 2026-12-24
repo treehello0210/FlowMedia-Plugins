@@ -1,6 +1,6 @@
 # FlowMedia-Plugins
 
-FlowMedia 插件仓库，收录 **21 个插件**。可在 FlowMedia 的「插件管理」中安装、配置和更新插件。
+FlowMedia 插件仓库，收录 **23 个插件**。可在 FlowMedia 的「插件管理」中安装、配置和更新插件。
 
 [安装与使用](#install) · [插件目录](#plugins) · [开发与打包](#development) · [提交插件](#contributing) · [常见问题](#troubleshooting)
 
@@ -59,6 +59,8 @@ FlowMedia 插件仓库，收录 **21 个插件**。可在 FlowMedia 的「插件
 | 插件 | 版本 | 功能 |
 | --- | --- | --- |
 | [网络代理监控](docs/network_proxy_monitor.md) | [1.0.1](plugins/network_proxy_monitor/1.0.1/) | 查看 Clash / v2rayA 的节点、分组和流量，根据服务能力提供探测、故障切换和优选。请填写管理 API 地址。v2rayA 2.2.7.5 仅提供监控。 |
+| [AI 一条龙配置助手](docs/ai_setup.md) | [1.0.0](plugins/ai_setup/1.0.0/) | 使用桌宠「助手」检查配置、创建任务、排查问题并验证 STRM 播放。需 FlowMedia 1.0.129 或更高版本。 |
+| [Cloudflare 优选 IP](docs/cloudflare_speedtest.md) | [1.0.0](plugins/cloudflare_speedtest/1.0.0/) | 按下载速度或延迟优选 IPv4、IPv6 节点，支持定时测速、容器 Hosts 管理和结果通知。需 FlowMedia 1.0.129 及以上版本。 |
 | 自动备份 | [1.0.0](plugins/auto_backup/1.0.0/) | 加密备份至配置目录的 auto_backup。SQLite 备份完整数据库，PostgreSQL 仅备份应用配置。请单独保管 .auto-backup.key。 |
 | 插件更新管理 | [1.0.0](plugins/plugin_auto_update/1.0.0/) | 检查已安装插件的官方版本，默认仅提醒。指定插件可自动更新，跳过运行中的任务。 |
 | FlowMedia 更新提醒 | [1.0.0](plugins/flowmedia_update_notify/1.0.0/) | 对比当前镜像和 Docker Hub 稳定版，定时检查时同一版本只提醒一次。 |
