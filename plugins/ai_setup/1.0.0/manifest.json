@@ -1,0 +1,44 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "ai_setup",
+    "name": "AI 一条龙配置助手",
+    "version": "1.0.0",
+    "sdk_version": "2",
+    "python_version": "3.11",
+    "entry": "plugin.py",
+    "class_name": "Plugin",
+    "description": "复用桌宠的 AI 服务，在「助手」中检查配置、排查问题并验证业务流程。",
+    "tags": [
+      "系统工具",
+      "桌宠"
+    ],
+    "permissions": [
+      "host.ai_setup"
+    ],
+    "dependencies": [],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "notify": {
+          "type": "boolean",
+          "title": "发送检查结果通知",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "schedules": [],
+    "events": [
+      {
+        "event": "plugin.manual",
+        "method": "run"
+      }
+    ]
+  },
+  "sha256": "65553cce1d8ef788504a2398e9784835b95e1740ba50a57fc0d36c597ad1f8f6",
+  "size": 1019,
+  "author": "treehello0210",
+  "package": "plugins/ai_setup/1.0.0/plugin.zip"
+}
