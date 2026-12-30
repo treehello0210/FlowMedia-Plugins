@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "watch_counter",
+  "name": "片单计数示例",
+  "version": "1.0.0",
+  "sdk_version": "1",
+  "python_version": "3.11",
+  "entry": "plugin.py",
+  "class_name": "Plugin",
+  "description": "手动记录看完的影片数量，练习配置表单、数据保存和运行日志。",
+  "permissions": [],
+  "dependencies": [],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "step": {
+        "type": "integer",
+        "title": "本次看完",
+        "description": "每次手动执行时计入的影片数量。",
+        "default": 1,
+        "minimum": 1,
+        "maximum": 20
+      },
+      "show_log": {
+        "type": "boolean",
+        "title": "记录成功日志",
+        "default": true
+      }
+    },
+    "required": ["step"],
+    "additionalProperties": false
+  },
+  "schedules": [],
+  "events": [{"event": "plugin.manual", "method": "run"}]
+}

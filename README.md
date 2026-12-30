@@ -1,6 +1,6 @@
 # FlowMedia-Plugins
 
-FlowMedia 插件仓库，收录 **23 个插件**。可在 FlowMedia 的「插件管理」中安装、配置和更新插件。
+FlowMedia 插件仓库，收录 **24 个插件**。可在 FlowMedia 的「插件管理」中安装、配置和更新插件。
 
 [安装与使用](#install) · [插件目录](#plugins) · [开发与打包](#development) · [提交插件](#contributing) · [常见问题](#troubleshooting)
 
@@ -20,7 +20,7 @@ FlowMedia 插件仓库，收录 **23 个插件**。可在 FlowMedia 的「插件
 
 ## 插件目录
 
-下表按用途列出各插件的最新版本，点击版本号可查看清单和安装包。当前插件使用 SDK 2。仅支持 SDK 1 的旧版本可能无法读取整个市场。使用[自动化插件](docs/moviepilot_catalog.md)请将 FlowMedia Docker 更新至 1.0.95 或更高版本。具体功能还取决于主程序版本和已配置的站点、下载器、媒体库或通知渠道。
+下表按用途列出各插件的最新版本，点击版本号可查看清单和安装包。片单计数示例使用 SDK 1，托管插件使用 SDK 2。仅支持 SDK 1 的旧版本可能无法读取整个市场。使用[自动化插件](docs/moviepilot_catalog.md)请将 FlowMedia Docker 更新至 1.0.95 或更高版本。具体功能还取决于主程序版本和已配置的站点、下载器、媒体库或通知渠道。
 
 ### 站点与下载
 
@@ -54,6 +54,12 @@ FlowMedia 插件仓库，收录 **23 个插件**。可在 FlowMedia 的「插件
 | 媒体库服务器刷新 | [1.0.0](plugins/media_refresh/1.0.0/) | 归档或链接同步成功后刷新选定的 Emby 实例，也可手动刷新。 |
 | Emby 元数据刷新 | [1.0.0](plugins/emby_meta_refresh/1.0.0/) | 按实例、入库时间、媒体类型和路径刷新元数据，可同时补齐演职人员中文名，默认仅预览缺失项。 |
 
+### 学习开发
+
+| 插件 | 版本 | 功能 |
+| --- | --- | --- |
+| [片单计数示例](examples/watch-counter/) | [1.0.0](plugins/watch_counter/1.0.0/) | 通过手动计数学习表单、数据保存和模板日志。附完整源码、测试与打包脚本，运行时需启用 Docker 插件隔离环境。 |
+
 ### 运行与维护
 
 | 插件 | 版本 | 功能 |
@@ -70,6 +76,8 @@ FlowMedia 插件仓库，收录 **23 个插件**。可在 FlowMedia 的「插件
 <a id="development"></a>
 
 ## 开发文档导航
+
+可从[片单计数示例](examples/watch-counter/)开始。先在本机验证计数，再到「插件管理」上传 ZIP 试运行。上传只会安装到当前实例，公开发布需单独[提交插件](#contributing)。
 
 开发示例使用 Python 3.11、清单格式 1，涵盖 SDK 1 与 SDK 2。插件版本、SDK 版本与清单格式分别管理。提交前请移除用户配置、凭据、订阅链接和运行数据。
 
