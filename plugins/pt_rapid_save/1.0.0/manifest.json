@@ -1,0 +1,83 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "id": "pt_rapid_save",
+    "name": "PT 下载秒传网盘",
+    "version": "1.0.0",
+    "sdk_version": "2",
+    "python_version": "3.11",
+    "entry": "plugin.py",
+    "class_name": "Plugin",
+    "description": "将 qBittorrent 或 Transmission 新完成的 PT 下载秒传到 115 网盘或 123 云盘。仅秒传，保留本地文件和做种状态。需要 FlowMedia 1.0.145 或更高版本。",
+    "tags": [
+      "PT",
+      "网盘",
+      "定时任务"
+    ],
+    "permissions": [
+      "host.pt_rapid_save"
+    ],
+    "dependencies": [],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "source_downloader": {
+          "type": "string",
+          "title": "下载器",
+          "default": "",
+          "maxLength": 160,
+          "description": "仅自动处理启用后完成的私有种子。历史任务可在「秒传任务」中补传。"
+        },
+        "target_cloud": {
+          "type": "string",
+          "title": "目标网盘",
+          "default": "115",
+          "enum": [
+            "115",
+            "123"
+          ],
+          "description": "使用主程序已登录的网盘账号。"
+        },
+        "remote_directory": {
+          "type": "string",
+          "title": "网盘存储目录",
+          "default": "/PT下载",
+          "maxLength": 512,
+          "description": "以 / 开头，目录不存在时自动创建。保留种子内的目录结构，跳过同名文件。"
+        },
+        "path_mappings": {
+          "type": "string",
+          "title": "路径映射",
+          "default": "/downloads => /downloads",
+          "maxLength": 4096,
+          "description": "每行填写一组「下载器目录 => 容器内只读目录」，优先匹配最长路径。"
+        },
+        "cron": {
+          "type": "string",
+          "title": "定时执行 Cron",
+          "default": "*/5 * * * *",
+          "maxLength": 100,
+          "description": "按 Asia/Shanghai 时区执行，留空仅支持手动执行。"
+        },
+        "notify": {
+          "type": "boolean",
+          "title": "发送结果通知",
+          "default": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "schedules": [],
+    "events": [
+      {
+        "event": "plugin.manual",
+        "method": "run"
+      }
+    ]
+  },
+  "sha256": "567781c4a0d1eb89c63c92d79c34fac2be62e7a18f59b5dc93ec9fac77794788",
+  "size": 1603,
+  "author": "treehello0210",
+  "package": "plugins/pt_rapid_save/1.0.0/plugin.zip"
+}
