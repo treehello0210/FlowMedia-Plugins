@@ -1,6 +1,6 @@
 # FlowMedia-Plugins
 
-FlowMedia 插件仓库，收录 **24 个插件**。可在 FlowMedia 的「插件管理」中安装、配置和更新插件。
+FlowMedia 插件仓库，收录 **25 个插件**。可在 FlowMedia 的「插件管理」中安装、配置和更新插件。
 
 [安装与使用](#install) · [插件目录](#plugins) · [开发与打包](#development) · [提交插件](#contributing) · [常见问题](#troubleshooting)
 
@@ -31,6 +31,7 @@ FlowMedia 插件仓库，收录 **24 个插件**。可在 FlowMedia 的「插件
 | 站点刷流 | [1.0.0](plugins/site_traffic/1.0.0/) | 按促销标签、体积和下载人数筛选资源。默认仅预览，开启提交后使用系统默认下载器。 |
 | [自动辅种](docs/auto_reseed.md) | [1.0.2](plugins/auto_reseed/1.0.2/) | 检索跨站可辅种资源，支持拆包匹配、分片校验、硬链接复用和人工审核。 |
 | [自动转种](docs/auto_transfer.md) | [1.1.1](plugins/auto_transfer/1.1.1/) | 在 qBittorrent 和 Transmission 下载器之间迁移做种任务，支持路径映射、标签与体积筛选、预览和定时执行。 |
+| [PT 下载秒传网盘](docs/pt_rapid_save.md) | [1.0.0](plugins/pt_rapid_save/1.0.0/) | 将 qBittorrent 或 Transmission 完成的 PT 下载秒传到 115 网盘或 123 云盘，支持历史任务补传。需要 FlowMedia 1.0.145 或更高版本。 |
 | [蜂巢论坛签到](docs/fengchao_signin.md) | [1.0.1](plugins/fengchao_signin/1.0.1/) | 使用专用 API Key 签到、同步站点数据、接收论坛通知，查看账号状态和签到日历。 |
 | [药丸论坛签到](docs/yaowan_signin.md) | [1.0.1](plugins/yaowan_signin/1.0.1/) | 支持 Cookie 刷新、账号密码登录回退、浏览器仿真和实时签到状态核验。 |
 
